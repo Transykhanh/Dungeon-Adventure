@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://do6n854mn38et"]
 
+[ext_resource type="Script" path="res://world.gd" id="60_world"]
 [ext_resource type="PackedScene" uid="uid://c3xl5w3wc3hda" path="res://Player/Player.tscn" id="1_f3sb7"]
 [ext_resource type="Texture2D" uid="uid://eokfmexw62vy" path="res://Godot/PNG/native/floors/floor_blue_1.png" id="1_w44yn"]
 [ext_resource type="Texture2D" uid="uid://gn33bvwgp0q4" path="res://Godot/PNG/native/floors/floor_blue_2.png" id="2_6ah6f"]
@@ -45,11 +46,25 @@
 [ext_resource type="Texture2D" uid="uid://h5tdg6ly83ki" path="res://Godot/PNG/native/props/torch_wall_3.png" id="42_olr1q"]
 [ext_resource type="Texture2D" uid="uid://b75rm3lkkc6vf" path="res://Godot/PNG/native/props/brazier.png" id="43_q42o5"]
 [ext_resource type="Texture2D" uid="uid://c6aoxqa80xxmu" path="res://Godot/PNG/native/props/cobweb_corner.png" id="44_b7btk"]
+[ext_resource type="Texture2D" uid="uid://cppdvxpei4ghg" path="res://Godot/PNG/native/doors/door_iron.png" id="46_iett8"]
 [ext_resource type="Texture2D" uid="uid://rdljg0lo31pi" path="res://Godot/PNG/native/props/pot_blue.png" id="46_kkgr2"]
 [ext_resource type="Texture2D" uid="uid://dhbus1qxgtyk" path="res://Godot/PNG/native/props/pot_clay.png" id="47_iett8"]
+[ext_resource type="Texture2D" uid="uid://dqr68m5qs1arv" path="res://Godot/PNG/native/doors/door_open.png" id="47_r5m4j"]
+[ext_resource type="Texture2D" uid="uid://bt5qlb7ow6ieb" path="res://Godot/PNG/native/doors/door_wood.png" id="48_e77ka"]
 [ext_resource type="Texture2D" uid="uid://bw44wgub8xy4t" path="res://Godot/PNG/native/props/rubble.png" id="48_r5m4j"]
+[ext_resource type="Texture2D" uid="uid://civ6x1jv5thqn" path="res://Godot/PNG/native/doors/gate_portcullis.png" id="49_c0wax"]
 [ext_resource type="Texture2D" uid="uid://th2gw0f3oxl3" path="res://Godot/PNG/native/props/skull.png" id="49_e77ka"]
 [ext_resource type="Texture2D" uid="uid://4lp8lyfhyb6y" path="res://Godot/PNG/native/props/torch_wall_1.png" id="50_c0wax"]
+[ext_resource type="Texture2D" uid="uid://dqf3cjmmegers" path="res://Godot/PNG/native/doors/stairs_down.png" id="50_sedwk"]
+[ext_resource type="Texture2D" uid="uid://cb1t0awjxrm6s" path="res://Godot/PNG/native/doors/stairs_up.png" id="51_37ykd"]
+[ext_resource type="Texture2D" uid="uid://bvfhq5uy1e6g7" path="res://Godot/PNG/native/chests/chest_closed.png" id="52_75cpn"]
+[ext_resource type="Texture2D" uid="uid://cb3vxl4c8vsu7" path="res://Godot/PNG/native/chests/chest_iron_closed.png" id="53_ct3wn"]
+[ext_resource type="Texture2D" uid="uid://bqvwp2awu3jft" path="res://Godot/PNG/native/chests/chest_open.png" id="54_ynm8w"]
+[ext_resource type="Texture2D" uid="uid://dvfiubweviqey" path="res://Godot/PNG/native/items/coin.png" id="55_rakx2"]
+[ext_resource type="Texture2D" uid="uid://b3f358apnn582" path="res://Godot/PNG/native/items/gem.png" id="56_3fh52"]
+[ext_resource type="Texture2D" uid="uid://bdkr2v133ln66" path="res://Godot/PNG/native/items/key_gold.png" id="57_8f1f8"]
+[ext_resource type="Texture2D" uid="uid://dw057w5m4fr17" path="res://Godot/PNG/native/items/potion_green.png" id="58_lxwtw"]
+[ext_resource type="Texture2D" uid="uid://47vu8yrhgo5e" path="res://Godot/PNG/native/items/potion_red.png" id="59_ir1d4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rakx2"]
 texture = ExtResource("1_w44yn")
@@ -289,7 +304,84 @@ sources/9 = SubResource("TileSetAtlasSource_5gwrr")
 sources/10 = SubResource("TileSetAtlasSource_1hvhf")
 sources/11 = SubResource("TileSetAtlasSource_75cpn")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rxu81"]
+texture = ExtResource("46_iett8")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tje1l"]
+texture = ExtResource("47_r5m4j")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0mimp"]
+texture = ExtResource("48_e77ka")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_57k0h"]
+texture = ExtResource("49_c0wax")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yykvs"]
+texture = ExtResource("50_sedwk")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aq2cj"]
+texture = ExtResource("51_37ykd")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_orua6"]
+sources/0 = SubResource("TileSetAtlasSource_rxu81")
+sources/1 = SubResource("TileSetAtlasSource_tje1l")
+sources/2 = SubResource("TileSetAtlasSource_0mimp")
+sources/3 = SubResource("TileSetAtlasSource_57k0h")
+sources/4 = SubResource("TileSetAtlasSource_yykvs")
+sources/5 = SubResource("TileSetAtlasSource_aq2cj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ll5h"]
+texture = ExtResource("52_75cpn")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t63o8"]
+texture = ExtResource("53_ct3wn")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_croyg"]
+texture = ExtResource("54_ynm8w")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_o88mx"]
+sources/0 = SubResource("TileSetAtlasSource_4ll5h")
+sources/1 = SubResource("TileSetAtlasSource_t63o8")
+sources/2 = SubResource("TileSetAtlasSource_croyg")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w8bmm"]
+texture = ExtResource("55_rakx2")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8gfof"]
+texture = ExtResource("56_3fh52")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bnxrb"]
+texture = ExtResource("57_8f1f8")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8arjy"]
+texture = ExtResource("58_lxwtw")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_inanf"]
+texture = ExtResource("59_ir1d4")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_j6mgk"]
+sources/0 = SubResource("TileSetAtlasSource_w8bmm")
+sources/1 = SubResource("TileSetAtlasSource_8gfof")
+sources/2 = SubResource("TileSetAtlasSource_bnxrb")
+sources/3 = SubResource("TileSetAtlasSource_8arjy")
+sources/4 = SubResource("TileSetAtlasSource_inanf")
+
 [node name="World" type="Node2D" unique_id=1240827998]
+script = ExtResource("60_world")
 
 [node name="floors" type="TileMap" parent="." unique_id=1370492265]
 tile_set = SubResource("TileSet_ljh7b")
@@ -306,49 +398,21 @@ tile_set = SubResource("TileSet_jpyye")
 format = 2
 layer_0/tile_data = PackedInt32Array(786505, 4, 0, 852041, 4, 0, 720965, 4, 0, 786501, 4, 0, 393278, 3, 0, 262205, 2, 0, 262226, 2, 0, 1572925, 2, 0, 1572946, 2, 0, 589850, 2, 0, 1310746, 2, 0, 589870, 2, 0, 1310766, 2, 0, 983071, 7, 0, 1048607, 7, 0, 786475, 7, 0, 983083, 7, 0, 1245227, 7, 0, 1441862, 7, 0, 852047, 7, 0, 852032, 7, 0, 1441861, 8, 0, 1376325, 8, 0, 1376326, 8, 0, 852048, 8, 0, 917584, 8, 0, 327742, 8, 0, 1114189, 10, 0, 1310787, 10, 0, 458817, 10, 0, 458822, 10, 0, 1048641, 10, 0, 1048637, 10, 0, 852029, 10, 0, 1048622, 10, 0, 852014, 10, 0, 655441, 10, 0, 1179729, 10, 0)
 
+[node name="doors" type="TileMap" parent="." unique_id=1871600476]
+tile_set = SubResource("TileSet_orua6")
+format = 2
+
+[node name="chests" type="TileMap" parent="." unique_id=1498173489]
+tile_set = SubResource("TileSet_o88mx")
+format = 2
+
+[node name="items" type="TileMap" parent="." unique_id=571514257]
+tile_set = SubResource("TileSet_j6mgk")
+format = 2
+
 [node name="Player" parent="." unique_id=74373471 instance=ExtResource("1_f3sb7")]
 position = Vector2(586, 227)
 collision_mask = 1
-
-[node name="Slime" parent="." unique_id=1388393291 instance=ExtResource("35_6ah6f")]
-position = Vector2(700, 184)
-collision_layer = 1
-
-[node name="Slime2" parent="." unique_id=972512340 instance=ExtResource("35_6ah6f")]
-position = Vector2(716, 220)
-collision_layer = 1
-
-[node name="Slime3" parent="." unique_id=1133533377 instance=ExtResource("35_6ah6f")]
-position = Vector2(712, 295)
-collision_layer = 1
-
-[node name="Goblin" parent="." unique_id=919400905 instance=ExtResource("36_goblin")]
-position = Vector2(658, 295)
-collision_layer = 1
-
-[node name="Goblin2" parent="." unique_id=1682371981 instance=ExtResource("36_goblin")]
-position = Vector2(652, 181)
-collision_layer = 1
-
-[node name="Goblin3" parent="." unique_id=1208702998 instance=ExtResource("36_goblin")]
-position = Vector2(443, 238)
-collision_layer = 1
-
-[node name="Skeleton" parent="." unique_id=2098687820 instance=ExtResource("37_skeleton")]
-position = Vector2(535, 181)
-collision_layer = 1
-
-[node name="Ghost" parent="." unique_id=870952081 instance=ExtResource("38_ghost")]
-position = Vector2(483, 284)
-collision_layer = 1
-
-[node name="Skeleton2" parent="." unique_id=1097287338 instance=ExtResource("37_skeleton")]
-position = Vector2(465, 183)
-collision_layer = 1
-
-[node name="Ghost2" parent="." unique_id=1603622461 instance=ExtResource("38_ghost")]
-position = Vector2(536, 301)
-collision_layer = 1
 
 [node name="Skeleton3" parent="." unique_id=2019931614 instance=ExtResource("37_skeleton")]
 position = Vector2(1285, 109)

@@ -1,0 +1,15 @@
+# Godot editor/import cache and generated project data
+/.godot/
+
+# Local editor and operating system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak

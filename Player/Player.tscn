@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bl0aowhqrt65n" path="res://Player/player.gd" id="1_q3lat"]
 [ext_resource type="Texture2D" uid="uid://bx4t5o7mbatlc" path="res://Godot/Knight/knight_sheet.png" id="2_tok1r"]
+[ext_resource type="AudioStream" path="res://Godot/sound/impactMetal_medium_004.ogg" id="3_attack_sound"]
+[ext_resource type="AudioStream" path="res://Godot/sound/footstep_concrete_000.ogg" id="4_footstep_sound"]
+[ext_resource type="AudioStream" path="res://Godot/sound/impactWood_medium_000.ogg" id="5_crate_sound"]
+[ext_resource type="AudioStream" path="res://Godot/sound/dagger-stab.ogg" id="6_slash_sound"]
+[ext_resource type="AudioStream" path="res://Godot/sound/impactWood_heavy_004.ogg" id="7_crate_break_sound"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jpyye"]
 
@@ -233,3 +238,23 @@ frame_progress = 0.8513313
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2082486073]
 zoom = Vector2(2.6, 2.6)
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_attack_sound")
+volume_db = -4.0
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_footstep_sound")
+volume_db = -8.0
+
+[node name="CrateSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_crate_sound")
+volume_db = -4.0
+
+[node name="SlashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_slash_sound")
+volume_db = -4.0
+
+[node name="CrateBreakSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_crate_break_sound")
+volume_db = -3.0
