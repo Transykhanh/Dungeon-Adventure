@@ -274,6 +274,18 @@ func take_damage(amount: int = 1) -> void:
 		is_attacking = false
 		anim.play("hurt")
 
+
+func heal(amount: int = 1) -> int:
+	if is_dead or amount <= 0:
+		return 0
+	var previous_health := health
+	health = mini(max_health, health + amount)
+	var restored_health := health - previous_health
+	if restored_health > 0:
+		health_changed.emit(health, max_health)
+		COMBAT_FEEDBACK.show_damage(self, restored_health, Color("74e69a"))
+	return restored_health
+
 func add_gold(amount: int = 1) -> void:
 	if amount <= 0:
 		return

@@ -61,6 +61,7 @@
 [ext_resource type="PackedScene" uid="uid://5ffowqo3gnmh" path="res://quai/Flying_skull/Flying_skull.tscn" id="61_flying_skull"]
 [ext_resource type="PackedScene" uid="uid://bc18toky4tydo" path="res://Items/Arcane_beam/Arcane_beam.tscn" id="62_whrns"]
 [ext_resource type="PackedScene" uid="uid://cny5ja41evjtu" path="res://DemonBoss/DemonBoss.tscn" id="63_demonboss"]
+[ext_resource type="PackedScene" uid="uid://b3etiewu4uy1h" path="res://Items/HeartPickup/HeartPickup.tscn" id="63_k0itm"]
 [ext_resource type="Script" uid="uid://dwimu277k4ka4" path="res://HUD/hud.gd" id="hud_script"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xcd6y"]
@@ -671,3 +672,6 @@ position = Vector2(1047, 1128)
 
 [node name="FlyingSkull8" parent="." unique_id=1067626898 instance=ExtResource("61_flying_skull")]
 position = Vector2(1107, 1079)
+
+[node name="HeartPickup" parent="." unique_id=966969811 instance=ExtResource("63_k0itm")]
+position = Vector2(407, 357)

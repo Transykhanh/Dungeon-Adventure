@@ -31,3 +31,16 @@ Desktop.ini
 
 # Local distribution output
 /dist/
+# Additional editor backup and temporary files
+/.fleet/
+/.history/
+*.swp
+*.swo
+*.orig
+*.rej
+*~
+*.stackdump
+
+# Additional operating system metadata
+ehthumbs.db
+._*
