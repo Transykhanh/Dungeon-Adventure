@@ -2,8 +2,10 @@ extends Area2D
 
 @export var coin_scene: PackedScene
 @export var gem_scene: PackedScene
+@export var heart_scene: PackedScene
 @export_range(0, 30) var coin_count: int = 10
 @export_range(0, 20) var gem_count: int = 5
+@export_range(0.0, 1.0) var heart_drop_chance: float = 0.5
 @export var chest_open: Texture2D
 @export var chest_closed: Texture2D
 
@@ -46,6 +48,8 @@ func open_chest() -> void:
 	interaction_area.monitoring = false
 	_spawn_loot(coin_scene, coin_count)
 	_spawn_loot(gem_scene, gem_count)
+	if heart_scene != null and randf() < clampf(heart_drop_chance, 0.0, 1.0):
+		_spawn_loot(heart_scene, 1)
 
 
 func _spawn_loot(loot_scene: PackedScene, amount: int) -> void:
