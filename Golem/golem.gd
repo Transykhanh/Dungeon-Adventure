@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const LOOT_DROP := preload("res://Items/Coin/coin_drop.gd")
 const BOSS_CHEST_SCENE: PackedScene = preload("res://Items/TreasureChest/TreasureChest.tscn")
+const BOSS_MUSIC: AudioStreamMP3 = preload("res://Golem/boss_introduction.mp3")
 
 @export var max_health: int = 20
 @export var move_speed: float = 38.0
@@ -18,12 +19,25 @@ var attacking := false
 var dead := false
 var attack_timer := 0.0
 var hurt_timer := 0.0
+var boss_music_stream: AudioStreamMP3
+var boss_music_player: AudioStreamPlayer
+var previous_music_stream: AudioStream
+var previous_music_paused: bool = false
+var boss_music_active: bool = false
 
 
 func _ready() -> void:
 	add_to_group("enemies")
 	add_to_group("bosses")
 	health = max_health
+	boss_music_stream = BOSS_MUSIC
+	boss_music_stream.loop = true
+	boss_music_player = AudioStreamPlayer.new()
+	boss_music_player.name = "BossMusicPlayer"
+	boss_music_player.stream = boss_music_stream
+	boss_music_player.bus = "Master"
+	boss_music_player.volume_db = 0.0
+	add_child(boss_music_player)
 	_load_animations()
 	anim.animation_finished.connect(_on_animation_finished)
 	_play("idle")
@@ -43,16 +57,22 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as Node2D
 	if not is_instance_valid(player):
+		_stop_boss_music()
 		velocity = Vector2.ZERO
 		_play("idle")
 		return
 	if not _room_allows_aggro():
+		_stop_boss_music()
 		velocity = Vector2.ZERO
 		_play("idle")
 		move_and_slide()
 		return
 	var to_player: Vector2 = player.global_position - global_position
 	var distance := to_player.length()
+	if distance <= aggro_range:
+		_start_boss_music()
+	else:
+		_stop_boss_music()
 	if distance > 0.0 and absf(to_player.x) > 2.0:
 		# The supplied golem artwork faces left; flip it when the target is right.
 		anim.flip_h = to_player.x > 0.0
@@ -78,11 +98,13 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int = 1) -> void:
 	if dead:
 		return
+	_start_boss_music()
 	health -= amount
 	attacking = false
 	velocity = Vector2.ZERO
 	if health <= 0:
 		dead = true
+		_stop_boss_music()
 		LOOT_DROP.try_drop_loot(self)
 		_play("death")
 	else:
@@ -157,3 +179,34 @@ func _load_animations() -> void:
 			sprite_frames.add_frame(state, atlas_frame, float(frame_data["duration"]) / 100.0)
 
 	anim.sprite_frames = sprite_frames
+
+
+func _start_boss_music() -> void:
+	if boss_music_active or not is_instance_valid(boss_music_player):
+		return
+	var music := get_node_or_null("/root/Music") as AudioStreamPlayer
+	if music != null:
+		previous_music_stream = music.stream
+		previous_music_paused = music.stream_paused
+		music.stop()
+	boss_music_player.play()
+	boss_music_player.stream_paused = false
+	boss_music_active = true
+
+
+func _stop_boss_music() -> void:
+	if not boss_music_active:
+		return
+	if is_instance_valid(boss_music_player):
+		boss_music_player.stop()
+	var music := get_node_or_null("/root/Music") as AudioStreamPlayer
+	if music != null:
+		music.stop()
+		music.stream = previous_music_stream
+		if previous_music_stream != null:
+			music.play()
+		music.stream_paused = previous_music_paused
+	boss_music_active = false
+
+func _exit_tree() -> void:
+	_stop_boss_music()

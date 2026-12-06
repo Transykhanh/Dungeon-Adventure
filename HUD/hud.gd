@@ -11,12 +11,18 @@ var gem_value: Label
 var pause_layer: Control
 var skill_cooldown_labels: Dictionary = {}
 var skill_key_labels: Dictionary = {}
+var boss_panel: PanelContainer
+var boss_title: Label
+var boss_hp_value: Label
+var boss_health_bar: ProgressBar
+
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_hud()
+	_build_boss_health_bar()
 	call_deferred("_connect_player")
 
 
@@ -29,6 +35,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_boss_health_bar()
 	if player == null:
 		return
 	for skill_id in range(1, 5):
@@ -319,3 +326,76 @@ func _bar_style(fill: Color) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.set_corner_radius_all(4)
 	return style
+
+func _build_boss_health_bar() -> void:
+	boss_panel = PanelContainer.new()
+	boss_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boss_panel.position = Vector2(-190, 72)
+	boss_panel.size = Vector2(380, 62)
+	boss_panel.custom_minimum_size = Vector2(380, 62)
+	boss_panel.add_theme_stylebox_override("panel", _panel_style())
+	boss_panel.hide()
+	add_child(boss_panel)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_top", 5)
+	margin.add_theme_constant_override("margin_bottom", 5)
+	boss_panel.add_child(margin)
+
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 3)
+	margin.add_child(rows)
+
+	var title_row := HBoxContainer.new()
+	rows.add_child(title_row)
+
+	boss_title = _label("BOSS", 14, Color("f3d28d"))
+	title_row.add_child(boss_title)
+
+	boss_hp_value = _label("0 / 0", 13, Color("fff1dc"))
+	boss_hp_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	boss_hp_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title_row.add_child(boss_hp_value)
+
+	boss_health_bar = ProgressBar.new()
+	boss_health_bar.custom_minimum_size = Vector2(0, 17)
+	boss_health_bar.show_percentage = false
+	boss_health_bar.add_theme_stylebox_override("background", _bar_style(Color("382a30")))
+	boss_health_bar.add_theme_stylebox_override("fill", _bar_style(Color("b82d3c")))
+	rows.add_child(boss_health_bar)
+
+
+func _update_boss_health_bar() -> void:
+	if not is_instance_valid(player):
+		boss_panel.hide()
+		return
+
+	var nearest_boss: Node2D
+	var nearest_distance := INF
+	for candidate in get_tree().get_nodes_in_group("bosses"):
+		if not is_instance_valid(candidate) or not candidate is Node2D:
+			continue
+		var distance: float = player.global_position.distance_to(candidate.global_position)
+		var aggro_range_value: Variant = candidate.get("aggro_range")
+		var visible_range: float = float(aggro_range_value) if aggro_range_value != null else 320.0
+		if distance <= visible_range and distance < nearest_distance:
+			nearest_boss = candidate
+			nearest_distance = distance
+
+	if not is_instance_valid(nearest_boss):
+		boss_panel.hide()
+		return
+
+	var current_health: int = int(nearest_boss.get("health"))
+	var maximum_health: int = int(nearest_boss.get("max_health"))
+	if maximum_health <= 0:
+		boss_panel.hide()
+		return
+
+	boss_title.text = str(nearest_boss.name)
+	boss_hp_value.text = "%d / %d" % [current_health, maximum_health]
+	boss_health_bar.max_value = maximum_health
+	boss_health_bar.value = current_health
+	boss_panel.show()

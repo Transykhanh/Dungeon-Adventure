@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://cny5ja41evjtu"]
+
+[ext_resource type="Script" uid="uid://b0yl48hv3sepy" path="res://DemonBoss/demon_boss.gd" id="1_vd5bo"]
+[ext_resource type="Texture2D" uid="uid://dv1jl1bhyoral" path="res://DemonBoss/03_demon_cleave/demon_cleave_1.png" id="1_ygnb7"]
+[ext_resource type="Texture2D" uid="uid://b7uanjncfw4bw" path="res://DemonBoss/03_demon_cleave/demon_cleave_2.png" id="2_vd5bo"]
+[ext_resource type="Texture2D" uid="uid://d2iggkjx581f6" path="res://DemonBoss/03_demon_cleave/demon_cleave_3.png" id="3_qxa81"]
+[ext_resource type="Texture2D" uid="uid://bsptwkg2a4oe7" path="res://DemonBoss/03_demon_cleave/demon_cleave_4.png" id="4_jm4jp"]
+[ext_resource type="Texture2D" uid="uid://c14uk3l5gmnwd" path="res://DemonBoss/03_demon_cleave/demon_cleave_5.png" id="5_if2uv"]
+[ext_resource type="Texture2D" uid="uid://bag8cwibqba08" path="res://DemonBoss/03_demon_cleave/demon_cleave_6.png" id="6_ifc0h"]
+[ext_resource type="Texture2D" uid="uid://0opa7sxd88vi" path="res://DemonBoss/03_demon_cleave/demon_cleave_7.png" id="7_he4eb"]
+[ext_resource type="Texture2D" uid="uid://ddmrhytwqckiv" path="res://DemonBoss/03_demon_cleave/demon_cleave_8.png" id="8_dd70r"]
+[ext_resource type="Texture2D" uid="uid://bhggv1j1msk5l" path="res://DemonBoss/03_demon_cleave/demon_cleave_9.png" id="9_dvivk"]
+[ext_resource type="Texture2D" uid="uid://dnxesu23sisht" path="res://DemonBoss/03_demon_cleave/demon_cleave_10.png" id="10_ouxdo"]
+[ext_resource type="Texture2D" uid="uid://dxtjw2u22dtmn" path="res://DemonBoss/03_demon_cleave/demon_cleave_11.png" id="11_n7ldk"]
+[ext_resource type="Texture2D" uid="uid://bqf2j44q6hva7" path="res://DemonBoss/03_demon_cleave/demon_cleave_12.png" id="12_x0lox"]
+[ext_resource type="Texture2D" uid="uid://s7sucr5siw0v" path="res://DemonBoss/03_demon_cleave/demon_cleave_13.png" id="13_u880r"]
+[ext_resource type="Texture2D" uid="uid://bnfht2npsb50t" path="res://DemonBoss/03_demon_cleave/demon_cleave_14.png" id="14_0dd4b"]
+[ext_resource type="Texture2D" uid="uid://bc2e813etgyjh" path="res://DemonBoss/03_demon_cleave/demon_cleave_15.png" id="15_d63j0"]
+[ext_resource type="Texture2D" uid="uid://81rlk8xurjxk" path="res://DemonBoss/05_demon_death/demon_death_1.png" id="16_w50i8"]
+[ext_resource type="Texture2D" uid="uid://dlblqdn6frw5o" path="res://DemonBoss/05_demon_death/demon_death_2.png" id="17_j7243"]
+[ext_resource type="Texture2D" uid="uid://dp4y33jqignl7" path="res://DemonBoss/05_demon_death/demon_death_3.png" id="18_42mfe"]
+[ext_resource type="Texture2D" uid="uid://dccw70ojvhcvm" path="res://DemonBoss/05_demon_death/demon_death_4.png" id="19_i8jns"]
+[ext_resource type="Texture2D" uid="uid://di7xglhsfilbw" path="res://DemonBoss/05_demon_death/demon_death_5.png" id="20_j5g8e"]
+[ext_resource type="Texture2D" uid="uid://darknxf85dvkt" path="res://DemonBoss/05_demon_death/demon_death_6.png" id="21_4lige"]
+[ext_resource type="Texture2D" uid="uid://0rd1skj4comc" path="res://DemonBoss/05_demon_death/demon_death_7.png" id="22_suo62"]
+[ext_resource type="Texture2D" uid="uid://ducec354lb4wd" path="res://DemonBoss/05_demon_death/demon_death_8.png" id="23_iiglr"]
+[ext_resource type="Texture2D" uid="uid://condkhmu1ggkt" path="res://DemonBoss/05_demon_death/demon_death_9.png" id="24_lldws"]
+[ext_resource type="Texture2D" uid="uid://o5ktlrx5h716" path="res://DemonBoss/05_demon_death/demon_death_10.png" id="25_g0u04"]
+[ext_resource type="Texture2D" uid="uid://c1a0vcck8pu36" path="res://DemonBoss/05_demon_death/demon_death_11.png" id="26_dsy4y"]
+[ext_resource type="Texture2D" uid="uid://dtg32e88anaw5" path="res://DemonBoss/05_demon_death/demon_death_12.png" id="27_gmxwq"]
+[ext_resource type="Texture2D" uid="uid://krl58wj5nnoy" path="res://DemonBoss/05_demon_death/demon_death_13.png" id="28_jucwk"]
+[ext_resource type="Texture2D" uid="uid://7p64nllogjul" path="res://DemonBoss/05_demon_death/demon_death_14.png" id="29_d15xh"]
+[ext_resource type="Texture2D" uid="uid://dgt57dxkx13ke" path="res://DemonBoss/05_demon_death/demon_death_15.png" id="30_d0e2d"]
+[ext_resource type="Texture2D" uid="uid://fv3p6hcg16g8" path="res://DemonBoss/05_demon_death/demon_death_16.png" id="31_5n8xg"]
+[ext_resource type="Texture2D" uid="uid://ckjucsb2qpg07" path="res://DemonBoss/05_demon_death/demon_death_17.png" id="32_j7xqh"]
+[ext_resource type="Texture2D" uid="uid://bobuvj5ejbwl3" path="res://DemonBoss/05_demon_death/demon_death_18.png" id="33_mbrds"]
+[ext_resource type="Texture2D" uid="uid://c30kv7njjvrrv" path="res://DemonBoss/05_demon_death/demon_death_19.png" id="34_gwq2b"]
+[ext_resource type="Texture2D" uid="uid://0cmdpnbw6agu" path="res://DemonBoss/05_demon_death/demon_death_20.png" id="35_pnnif"]
+[ext_resource type="Texture2D" uid="uid://dkx6s0legcw3p" path="res://DemonBoss/05_demon_death/demon_death_21.png" id="36_pvldw"]
+[ext_resource type="Texture2D" uid="uid://bbnyiwtqfxfu" path="res://DemonBoss/05_demon_death/demon_death_22.png" id="37_o4r3j"]
+[ext_resource type="Texture2D" uid="uid://dwwriu1i8yam4" path="res://DemonBoss/01_demon_idle/demon_idle_1.png" id="38_y1xs7"]
+[ext_resource type="Texture2D" uid="uid://ccjuexlituaar" path="res://DemonBoss/01_demon_idle/demon_idle_2.png" id="39_b032a"]
+[ext_resource type="Texture2D" uid="uid://bkffrbwhmy61o" path="res://DemonBoss/01_demon_idle/demon_idle_3.png" id="40_41mdu"]
+[ext_resource type="Texture2D" uid="uid://dpqvt5vda7byv" path="res://DemonBoss/01_demon_idle/demon_idle_4.png" id="41_nwq8g"]
+[ext_resource type="Texture2D" uid="uid://n32pj88n7r4o" path="res://DemonBoss/01_demon_idle/demon_idle_5.png" id="42_05pjy"]
+[ext_resource type="Texture2D" uid="uid://gp4km50nube4" path="res://DemonBoss/01_demon_idle/demon_idle_6.png" id="43_fgjoj"]
+[ext_resource type="Texture2D" uid="uid://ddg0nhswavaba" path="res://DemonBoss/04_demon_take_hit/demon_take_hit_1.png" id="44_sexp8"]
+[ext_resource type="Texture2D" uid="uid://ckkhi1hy2dvrs" path="res://DemonBoss/04_demon_take_hit/demon_take_hit_2.png" id="45_yicuw"]
+[ext_resource type="Texture2D" uid="uid://cfar5ojv6cfvr" path="res://DemonBoss/04_demon_take_hit/demon_take_hit_3.png" id="46_54j4c"]
+[ext_resource type="Texture2D" uid="uid://dv3aomjf77qmh" path="res://DemonBoss/04_demon_take_hit/demon_take_hit_4.png" id="47_btdrp"]
+[ext_resource type="Texture2D" uid="uid://d1ygbaq16ovm0" path="res://DemonBoss/04_demon_take_hit/demon_take_hit_5.png" id="48_2fo52"]
+[ext_resource type="Texture2D" uid="uid://30in73hvgxj7" path="res://DemonBoss/02_demon_walk/demon_walk_1.png" id="49_thlgo"]
+[ext_resource type="Texture2D" uid="uid://bsdvadihxce0l" path="res://DemonBoss/02_demon_walk/demon_walk_2.png" id="50_femij"]
+[ext_resource type="Texture2D" uid="uid://cmognm0j42yi5" path="res://DemonBoss/02_demon_walk/demon_walk_3.png" id="51_i7cgn"]
+[ext_resource type="Texture2D" uid="uid://cay0u4wsqrmsf" path="res://DemonBoss/02_demon_walk/demon_walk_4.png" id="52_kdgum"]
+[ext_resource type="Texture2D" uid="uid://biowp3watnvbw" path="res://DemonBoss/02_demon_walk/demon_walk_5.png" id="53_buo8p"]
+[ext_resource type="Texture2D" uid="uid://dpc0u5r4ui1wu" path="res://DemonBoss/02_demon_walk/demon_walk_6.png" id="54_ac5j2"]
+[ext_resource type="Texture2D" uid="uid://blv8s84dica03" path="res://DemonBoss/02_demon_walk/demon_walk_7.png" id="55_phg8w"]
+[ext_resource type="Texture2D" uid="uid://bwng0w4vwuimo" path="res://DemonBoss/02_demon_walk/demon_walk_8.png" id="56_c2f7a"]
+[ext_resource type="Texture2D" uid="uid://b5cvj3enfgsta" path="res://DemonBoss/02_demon_walk/demon_walk_9.png" id="57_p63ne"]
+[ext_resource type="Texture2D" uid="uid://dxfit7gxwhghf" path="res://DemonBoss/02_demon_walk/demon_walk_10.png" id="58_v52x5"]
+[ext_resource type="Texture2D" uid="uid://b7ikpoq1iysqs" path="res://DemonBoss/02_demon_walk/demon_walk_11.png" id="59_rvg8b"]
+[ext_resource type="Texture2D" uid="uid://cvf56t1f4j06k" path="res://DemonBoss/02_demon_walk/demon_walk_12.png" id="60_ew0et"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jpyye"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ygnb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vd5bo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qxa81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jm4jp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_if2uv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ifc0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_he4eb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dd70r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dvivk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ouxdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n7ldk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_x0lox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_u880r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_0dd4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_d63j0")
+}],
+"loop": 0,
+"name": &"cleave",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_w50i8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_j7243")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_42mfe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_i8jns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_j5g8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_4lige")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_suo62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_iiglr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_lldws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_g0u04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_dsy4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_gmxwq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_jucwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_d15xh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_d0e2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_5n8xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_j7xqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_mbrds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_gwq2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_pnnif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_pvldw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_o4r3j")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_y1xs7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_b032a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_41mdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_nwq8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_05pjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_fgjoj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_sexp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_yicuw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_54j4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_btdrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_2fo52")
+}],
+"loop": 0,
+"name": &"take_hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_thlgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_femij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_i7cgn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_kdgum")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_buo8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_ac5j2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_phg8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_c2f7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_p63ne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_v52x5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_rvg8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ew0et")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(50, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orua6"]
+size = Vector2(55, 69)
+
+[node name="DemonBoss" type="CharacterBody2D" unique_id=785460228 groups=["enemy"]]
+script = ExtResource("1_vd5bo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=797240090]
+sprite_frames = SubResource("SpriteFrames_jpyye")
+animation = &"walk"
+frame = 5
+frame_progress = 0.9504997
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1639979415]
+position = Vector2(7, 65.5)
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1701517994]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1834028140]
+position = Vector2(0.5, 44.5)
+shape = SubResource("RectangleShape2D_orua6")

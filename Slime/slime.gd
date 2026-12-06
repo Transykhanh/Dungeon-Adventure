@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const LOOT_DROP := preload("res://Items/Coin/coin_drop.gd")
+const HEALTH_BAR_SCRIPT := preload("res://Enemies/enemy_health_bar.gd")
 
 @export var move_speed: float = 55.0
 @export var aggro_range: float = 120.0
@@ -15,10 +16,15 @@ var target: CharacterBody2D
 var attacking := false
 var dead := false
 var attack_timer := 0.0
+var health_bar: Node2D
 
 
 func _ready() -> void:
 	add_to_group("enemies")
+	health_bar = Node2D.new()
+	health_bar.set_script(HEALTH_BAR_SCRIPT)
+	add_child(health_bar)
+	health_bar.call("configure", 1, 1)
 	anim.animation_finished.connect(_on_animation_finished)
 	anim.play("idle")
 
@@ -69,6 +75,7 @@ func take_damage(_amount: int = 1) -> void:
 	if dead:
 		return
 	dead = true
+	health_bar.call("set_health", 0)
 	attacking = false
 	velocity = Vector2.ZERO
 	LOOT_DROP.try_drop_loot(self)
