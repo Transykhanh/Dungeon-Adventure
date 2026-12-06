@@ -769,3 +769,15 @@ position = Vector2(1064, 282)
 [node name="Player" parent="." unique_id=74373471 instance=ExtResource("1_f3sb7")]
 position = Vector2(586, 227)
 collision_mask = 1
+
+[node name="Skeleton" parent="." unique_id=1097287338 instance=ExtResource("37_skeleton")]
+position = Vector2(1030, 555)
+
+[node name="Skeleton2" parent="." unique_id=1896913796 instance=ExtResource("37_skeleton")]
+position = Vector2(1247, 546)
+
+[node name="Slime" parent="." unique_id=1388393291 instance=ExtResource("35_6ah6f")]
+position = Vector2(1263, 503)
+
+[node name="Slime2" parent="." unique_id=1401373297 instance=ExtResource("35_6ah6f")]
+position = Vector2(1033, 517)

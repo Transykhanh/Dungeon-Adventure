@@ -23,3 +23,11 @@ Desktop.ini
 *.tmp
 *.temp
 *.bak
+
+# Mono/.NET build output (if a C# project is added later)
+/.mono/
+/bin/
+/obj/
+
+# Local distribution output
+/dist/

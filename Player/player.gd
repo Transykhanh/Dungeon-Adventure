@@ -2,12 +2,13 @@ extends CharacterBody2D
 
 const COMBAT_FEEDBACK := preload("res://HUD/combat_feedback.gd")
 const SLASH_EFFECT_SCENE: PackedScene = preload("res://skill/SlashEffect.tscn")
+const CRATE_EXPLOSION_SCENE: PackedScene = preload("res://Items/Explosion/ExplosionEffect.tscn")
 const SWORD_SLASH_SKILL_SCENE: PackedScene = preload("res://skill/sword/sword_slash_skill.tscn")
 const SKILL_CONFIG := {
-	1: {"animation": &"slash", "damage": 1, "range": 58.0, "cooldown": 1.0, "aoe": false},
-	2: {"animation": &"slash-down", "damage": 2, "range": 82.0, "cooldown": 2.5, "aoe": false},
-	3: {"animation": &"slash-spin", "damage": 3, "range": 108.0, "cooldown": 5.0, "aoe": true},
-	4: {"animation": &"slash", "damage": 4, "range": 140.0, "cooldown": 8.0, "aoe": false},
+	1: {"animation": &"slash", "damage": 2, "range": 58.0, "cooldown": 1.0, "aoe": false},
+	2: {"animation": &"slash-down", "damage": 4, "range": 82.0, "cooldown": 2.5, "aoe": false},
+	3: {"animation": &"slash-spin", "damage": 6, "range": 108.0, "cooldown": 5.0, "aoe": true},
+	4: {"animation": &"slash", "damage": 8, "range": 140.0, "cooldown": 8.0, "aoe": false},
 }
 
 signal health_changed(current: int, maximum: int)
@@ -27,6 +28,7 @@ signal gems_changed(total: int)
 @export var attack_damage: int = 1
 @export_range(-1.0, 1.0) var attack_front_dot: float = 0.5
 @export_range(0.0, 1.0) var crate_gem_chance: float = 0.15
+@export_range(0.0, 1.0) var crate_explosion_chance: float = 0.3
 @export var walk_step_interval: float = 0.48
 @export var run_step_interval: float = 0.32
 
@@ -235,7 +237,7 @@ func _hit_skill_enemies(skill_damage: int, skill_range: float, is_aoe: bool) -> 
 		if not is_aoe and not to_enemy.is_zero_approx() and _get_skill_facing_direction().dot(to_enemy.normalized()) < attack_front_dot:
 			continue
 		enemy.call("take_damage", skill_damage)
-		COMBAT_FEEDBACK.show_damage(enemy, randi_range(25, 250), Color("ffd36b"))
+		COMBAT_FEEDBACK.show_damage(enemy, skill_damage, Color("ffd36b"))
 		_spawn_hit_effect(enemy)
 		attack_sound.play()
 
@@ -249,17 +251,17 @@ func _on_animation_finished() -> void:
 		get_tree().change_scene_to_file("res://GameOver/GameOver.tscn")
 
 
-func take_damage(_amount: int = 1) -> void:
+func take_damage(amount: int = 1) -> void:
 	if is_dead or hurt_time_left > 0.0 or jump_time_left > 0.0:
 		return
-	incoming_hit_count += 1
+	incoming_hit_count += maxi(1, amount)
 	if incoming_hit_count < hits_per_hp:
 		COMBAT_FEEDBACK.show_damage(self, randi_range(20, 180), Color("ff7777"))
 		return
 
-	incoming_hit_count = 0
-	health -= 1
-	health = maxi(health, 0)
+	var health_damage := int(incoming_hit_count / hits_per_hp)
+	incoming_hit_count %= hits_per_hp
+	health = maxi(0, health - health_damage)
 	health_changed.emit(health, max_health)
 	COMBAT_FEEDBACK.show_damage(self, randi_range(20, 180), Color("ff5c5c"))
 	if health <= 0:
@@ -271,7 +273,6 @@ func take_damage(_amount: int = 1) -> void:
 		hurt_time_left = 0.5
 		is_attacking = false
 		anim.play("hurt")
-
 
 func add_gold(amount: int = 1) -> void:
 	if amount <= 0:
@@ -312,7 +313,7 @@ func _hit_nearby_enemies() -> void:
 			continue
 		if to_enemy.is_zero_approx() or facing_direction.dot(to_enemy.normalized()) >= attack_front_dot:
 			enemy.call("take_damage", attack_damage)
-			COMBAT_FEEDBACK.show_damage(enemy, randi_range(25, 250), Color("ffd36b"))
+			COMBAT_FEEDBACK.show_damage(enemy, attack_damage, Color("ffd36b"))
 			_spawn_hit_effect(enemy)
 			attack_sound.play()
 
@@ -330,6 +331,15 @@ func _spawn_hit_effect_at(world_position: Vector2) -> void:
 	get_tree().current_scene.add_child(effect)
 	effect.global_position = world_position
 
+
+func _spawn_crate_explosion(world_position: Vector2) -> void:
+	if randf() >= clampf(crate_explosion_chance, 0.0, 1.0):
+		return
+	var explosion := CRATE_EXPLOSION_SCENE.instantiate() as Node2D
+	if explosion == null:
+		return
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_position = world_position
 
 func _hit_crate() -> void:
 	# Scene crates are separate physics objects, not cells in the props TileMap.
@@ -373,6 +383,7 @@ func _hit_crate() -> void:
 
 		crate_hits.erase(crate_cell)
 		props.erase_cell(0, crate_cell)
+		_spawn_crate_explosion(crate_world_position)
 		if randf() < 0.85:
 			var drop_source_id: int = 1 if randf() <= crate_gem_chance else 0
 			var item_cell: Vector2i = items.local_to_map(items.to_local(crate_world_position))
