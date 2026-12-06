@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d2qviu0arm8gn"]
+
+[ext_resource type="Texture2D" uid="uid://cxd6lt4aysmlb" path="res://Godot/PNG/native/props/crate.png" id="1_gm5j1"]
+[ext_resource type="Script" uid="uid://dtgc1rk22fbe" path="res://Items/Crate/crate.gd" id="1_i4vr3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(15, 16)
+
+[node name="Crate" type="StaticBody2D" unique_id=709445980]
+script = ExtResource("1_i4vr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1092122992]
+texture = ExtResource("1_gm5j1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1552637821]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_jpyye")

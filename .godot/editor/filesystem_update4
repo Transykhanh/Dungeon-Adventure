@@ -1,6 +1,3 @@
-res://Player/player.gd
-res://Player/Player.tscn
-res://world.tscn
+res://Assets/FX/sheets/fx-slash.tres
 res://Godot/Slime/slime_frames.tres
-res://Godot/golem/golem-death.json
-res://Godot/golem/golem-walk.json
+res://Level2.tscn

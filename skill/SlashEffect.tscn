@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://757jwxli7vpl"]
+
+[ext_resource type="SpriteFrames" uid="uid://cq3kifr6f584f" path="res://Assets/FX/sheets/fx-slash.tres" id="1_070ls"]
+[ext_resource type="Script" uid="uid://cqmcnur4r7inm" path="res://skill/SlashEffect.gd" id="2_qqddm"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=530478377]
+texture_filter = 1
+position = Vector2(2, -53)
+sprite_frames = ExtResource("1_070ls")
+animation = &"slash-down"
+script = ExtResource("2_qqddm")

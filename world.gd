@@ -2,7 +2,10 @@ extends Node2D
 
 const STONE_WALL_SOURCE_ID := 6
 const CRATE_SOURCE_ID := 4
-
+const ROOM_RECT := Rect2(944.0, 64.0, 400.0, 560.0)
+const BOSS_ROOM_RECT := Rect2(944.0, 384.0, 400.0, 240.0)
+const HUD_SCRIPT := preload("res://HUD/hud.gd")
+const BOSS_PORTAL_SCENE: PackedScene = preload("res://Items/portal/portal.tscn")
 
 func _ready() -> void:
 	var floor_map := $floors as TileMap
@@ -22,6 +25,37 @@ func _ready() -> void:
 	# Add a pair of breakable crates as small rewards in the lower room.
 	_add_crate(floor_map, prop_map, Vector2i(66, 22))
 	_add_crate(floor_map, prop_map, Vector2i(78, 22))
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if ROOM_RECT.has_point(enemy.global_position) and not enemy.is_in_group("bosses"):
+			enemy.add_to_group("room_enemies")
+
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "HUDLayer"
+	hud_layer.layer = 10
+	add_child(hud_layer)
+	var hud := Control.new()
+	hud.name = "HUD"
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.set_script(HUD_SCRIPT)
+	hud_layer.add_child(hud)
+
+
+func is_enemy_aggro_enabled(enemy: Node2D) -> bool:
+	if not enemy.is_in_group("bosses"):
+		return true
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	return is_instance_valid(player) and BOSS_ROOM_RECT.has_point(player.global_position)
+
+
+func on_boss_defeated() -> void:
+	if has_node("BossPortal"):
+		return
+	var portal := BOSS_PORTAL_SCENE.instantiate() as Node2D
+	if portal == null:
+		return
+	portal.name = "BossPortal"
+	add_child(portal)
+	portal.global_position = BOSS_ROOM_RECT.get_center()
 
 
 func _add_horizontal_wall(floors: TileMap, walls: TileMap, y: int, x_start: int, x_end: int, doorways: Array) -> void:

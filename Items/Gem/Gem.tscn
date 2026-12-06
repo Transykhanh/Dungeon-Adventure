@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://crv5h73l04la8"]
+
+[ext_resource type="Texture2D" uid="uid://b3f358apnn582" path="res://Godot/PNG/native/items/gem.png" id="1_tldrp"]
+[ext_resource type="Script" uid="uid://cip4wbjjyvwu3" path="res://Items/Gem/gem.gd" id="2_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
+radius = 3.1622777
+
+[node name="Gem" type="Area2D" unique_id=518803700]
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1784751479]
+position = Vector2(0.5, 0)
+scale = Vector2(0.5625, 0.5)
+texture = ExtResource("1_tldrp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=610175585]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_jpyye")
