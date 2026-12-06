@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bltdnekr7gp1i"]
 
-[ext_resource type="Script" uid="uid://dx7jyy1d1tijb" path="res://main.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://anhNen.jpg" id="2_background"]
+[ext_resource type="Script" uid="uid://dccf1dg3c6h2i" path="res://main.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d3mdyjbs3ip1u" path="res://anhNen.jpg" id="2_background"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=8770449]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=2021979529]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
