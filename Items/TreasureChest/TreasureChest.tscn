@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bikwvt6q40cm6"]
+
+[ext_resource type="Texture2D" uid="uid://bvfhq5uy1e6g7" path="res://Godot/PNG/native/chests/chest_closed.png" id="1_nf6jm"]
+[ext_resource type="Script" uid="uid://dne0lwrjmuq36" path="res://Items/TreasureChest/treasure_chest.gd" id="1_ynxp1"]
+[ext_resource type="Texture2D" uid="uid://bqvwp2awu3jft" path="res://Godot/PNG/native/chests/chest_open.png" id="2_7oh0x"]
+[ext_resource type="PackedScene" uid="uid://djt1pgngkabru" path="res://Items/Coin/Coin.tscn" id="3_coin"]
+[ext_resource type="PackedScene" uid="uid://crv5h73l04la8" path="res://Items/Gem/Gem.tscn" id="4_gem"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(16, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orua6"]
+size = Vector2(48, 40)
+
+[node name="TreasureChest" type="Area2D" unique_id=2086255416]
+script = ExtResource("1_ynxp1")
+chest_open = ExtResource("2_7oh0x")
+chest_closed = ExtResource("1_nf6jm")
+coin_scene = ExtResource("3_coin")
+gem_scene = ExtResource("4_gem")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622536094]
+texture = ExtResource("1_nf6jm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=556791881]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=384292791]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1823916481]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_orua6")

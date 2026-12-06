@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Golem/golem.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Godot/golem/golem-idle.png" id="2_idle"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_golem_idle"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 288, 301)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_golem"]
+radius = 11.0
+height = 26.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_golem"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_golem_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Golem" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_golem")
+
+[node name="Container" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Container"]
+position = Vector2(0, -24)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_golem")
+animation = &"idle"

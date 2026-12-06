@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
+const LOOT_DROP := preload("res://Items/Coin/coin_drop.gd")
+
 @export var move_speed: float = 65.0
 @export var aggro_range: float = 120.0
 @export var attack_range: float = 20.0
+@export var attack_damage: int = 1
 @export var attack_cooldown: float = 1.2
 
 @onready var anim: AnimatedSprite2D = $Container/AnimatedSprite2D
@@ -34,6 +37,12 @@ func _physics_process(delta: float) -> void:
 		if not attacking:
 			_play("idle")
 		return
+	if not _room_allows_aggro():
+		velocity = Vector2.ZERO
+		if not attacking:
+			_play("idle")
+		move_and_slide()
+		return
 
 	var to_player := player.global_position - global_position
 	var distance := to_player.length()
@@ -59,12 +68,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage() -> void:
+func take_damage(_amount: int = 1) -> void:
 	if dead:
 		return
 	dead = true
 	attacking = false
 	velocity = Vector2.ZERO
+	LOOT_DROP.try_drop_loot(self)
 	_play("death")
 
 
@@ -73,7 +83,7 @@ func _start_attack() -> void:
 	attack_timer = attack_cooldown
 	_play("attack")
 	if is_instance_valid(player) and global_position.distance_to(player.global_position) <= attack_range:
-		player.call("take_damage")
+		player.call("take_damage", attack_damage)
 
 
 func _update_facing(direction: Vector2) -> void:
@@ -81,6 +91,11 @@ func _update_facing(direction: Vector2) -> void:
 		facing = "right" if direction.x > 0.0 else "left"
 	else:
 		facing = "down" if direction.y > 0.0 else "up"
+
+
+func _room_allows_aggro() -> bool:
+	var world := get_tree().current_scene
+	return not world.has_method("is_enemy_aggro_enabled") or world.call("is_enemy_aggro_enabled", self)
 
 
 func _play(state: String) -> void:

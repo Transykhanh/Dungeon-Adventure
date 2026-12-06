@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://djt1pgngkabru"]
+
+[ext_resource type="Texture2D" uid="uid://dvfiubweviqey" path="res://Godot/PNG/native/items/coin.png" id="1_1axlo"]
+[ext_resource type="Script" uid="uid://0ch2lfhlimth" path="res://Items/Coin/coin.gd" id="1_846lg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
+radius = 3.0
+
+[node name="Coin" type="Area2D" unique_id=441099958]
+script = ExtResource("1_846lg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=679975077]
+position = Vector2(0.4999998, 1.1920929e-07)
+scale = Vector2(0.56249994, 0.5)
+texture = ExtResource("1_1axlo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=478526994]
+shape = SubResource("CircleShape2D_jpyye")

@@ -23,6 +23,10 @@ Music="*res://music.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray()
+
 [input]
 
 ui_left={

@@ -1,14 +1,30 @@
 extends CharacterBody2D
 
+const COMBAT_FEEDBACK := preload("res://HUD/combat_feedback.gd")
+const SLASH_EFFECT_SCENE: PackedScene = preload("res://skill/SlashEffect.tscn")
+const SWORD_SLASH_SKILL_SCENE: PackedScene = preload("res://skill/sword/sword_slash_skill.tscn")
+const SKILL_CONFIG := {
+	1: {"animation": &"slash", "damage": 1, "range": 58.0, "cooldown": 1.0, "aoe": false},
+	2: {"animation": &"slash-down", "damage": 2, "range": 82.0, "cooldown": 2.5, "aoe": false},
+	3: {"animation": &"slash-spin", "damage": 3, "range": 108.0, "cooldown": 5.0, "aoe": true},
+	4: {"animation": &"slash", "damage": 4, "range": 140.0, "cooldown": 8.0, "aoe": false},
+}
+
+signal health_changed(current: int, maximum: int)
+signal gold_changed(total: int)
+signal gems_changed(total: int)
+
 ## Top-down movement for the dungeon floor.
 @export var walk_speed: float = 120.0
 @export var run_speed: float = 200.0
 @export var acceleration: float = 1000.0
 @export var jump_duration: float = 0.45
 @export var jump_height: float = 18.0
-@export var max_health: int = 5
+@export var max_health: int = 10
+@export_range(1, 10) var hits_per_hp: int = 5
 @export var attack_range: float = 20.0
-@export var enemy_attack_range: float = 32.0
+@export var enemy_attack_range: float = 48.0
+@export var attack_damage: int = 1
 @export_range(-1.0, 1.0) var attack_front_dot: float = 0.5
 @export_range(0.0, 1.0) var crate_gem_chance: float = 0.15
 @export var walk_step_interval: float = 0.48
@@ -26,11 +42,15 @@ var is_attacking := false
 var jump_time_left := 0.0
 var visual_base_y := 0.0
 var health: int
+var gold := 0
+var gems := 0
+var incoming_hit_count := 0
 var hurt_time_left := 0.0
 var is_dead := false
 var facing_direction := Vector2.RIGHT
 var footstep_timer := 0.0
 var crate_hits: Dictionary = {}
+var skill_cooldowns := {1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0}
 
 
 func _ready() -> void:
@@ -52,9 +72,32 @@ func _ready() -> void:
 	anim.play("idle")
 
 
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+	var key_event := event as InputEventKey
+	if not key_event.pressed or key_event.echo:
+		return
+
+	var skill_id := 0
+	match key_event.physical_keycode:
+		KEY_1:
+			skill_id = 1
+		KEY_2:
+			skill_id = 2
+		KEY_3:
+			skill_id = 3
+		KEY_4:
+			skill_id = 4
+	if skill_id > 0 and _use_skill(skill_id):
+		get_viewport().set_input_as_handled()
+
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	for skill_id in skill_cooldowns:
+		skill_cooldowns[skill_id] = maxf(0.0, skill_cooldowns[skill_id] - delta)
 	hurt_time_left = maxf(0.0, hurt_time_left - delta)
 	footstep_timer = maxf(0.0, footstep_timer - delta)
 
@@ -111,19 +154,114 @@ func _physics_process(delta: float) -> void:
 		footstep_timer = 0.0
 
 	move_and_slide()
+	_collect_tile_loot()
+
+
+func _use_skill(skill_id: int) -> bool:
+	if is_dead or is_attacking or jump_time_left > 0.0 or skill_cooldowns[skill_id] > 0.0:
+		return false
+
+	var skill: Dictionary = SKILL_CONFIG[skill_id]
+	var animation_name: StringName = skill["animation"]
+	var skill_range: float = skill["range"]
+	var skill_damage: int = skill["damage"]
+	var is_aoe: bool = skill["aoe"]
+
+	is_attacking = true
+	anim.play("attack")
+	slash_sound.play()
+	skill_cooldowns[skill_id] = skill["cooldown"]
+	if skill_id == 4:
+		_spawn_sword_slash_skill()
+	else:
+		_spawn_skill_effect(skill_id, animation_name)
+	_hit_skill_enemies(skill_damage, skill_range, is_aoe)
+	return true
+
+
+func _spawn_sword_slash_skill() -> void:
+	var effect := SWORD_SLASH_SKILL_SCENE.instantiate() as AnimatedSprite2D
+	if effect == null:
+		return
+	var world := get_tree().current_scene as Node2D
+	world.add_child(effect)
+	effect.scale = Vector2(0.8, 0.8)
+	var skill_direction := _get_skill_facing_direction()
+	effect.global_position = global_position + skill_direction * 28.0
+	_orient_skill_effect(effect, Vector2.RIGHT, skill_direction)
+
+func _spawn_skill_effect(skill_id: int, animation_name: StringName) -> void:
+	var effect := SLASH_EFFECT_SCENE.instantiate() as AnimatedSprite2D
+	if effect == null:
+		return
+	effect.set("animation_name", animation_name)
+	var world := get_tree().current_scene as Node2D
+	world.add_child(effect)
+	effect.scale = Vector2(0.8, 0.8)
+	if skill_id == 3:
+		effect.global_position = global_position
+	else:
+		var skill_direction := _get_skill_facing_direction()
+		effect.global_position = global_position + skill_direction * 18.0
+		var base_direction := Vector2.DOWN if skill_id == 2 else Vector2.RIGHT
+		_orient_skill_effect(effect, base_direction, skill_direction)
+
+
+func _get_skill_facing_direction() -> Vector2:
+	return Vector2.LEFT if anim.flip_h else Vector2.RIGHT
+
+
+func _orient_skill_effect(effect: AnimatedSprite2D, base_direction: Vector2, target_direction: Vector2) -> void:
+	effect.flip_h = false
+	effect.flip_v = false
+	effect.rotation = 0.0
+	if target_direction == base_direction:
+		return
+	if target_direction == -base_direction:
+		if base_direction.x != 0.0:
+			effect.flip_h = true
+		else:
+			effect.flip_v = true
+		return
+	effect.rotation = target_direction.angle() - base_direction.angle()
+
+func _hit_skill_enemies(skill_damage: int, skill_range: float, is_aoe: bool) -> void:
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or not enemy is Node2D:
+			continue
+		var to_enemy: Vector2 = enemy.global_position - global_position
+		if to_enemy.length() > skill_range:
+			continue
+		if not is_aoe and not to_enemy.is_zero_approx() and _get_skill_facing_direction().dot(to_enemy.normalized()) < attack_front_dot:
+			continue
+		enemy.call("take_damage", skill_damage)
+		COMBAT_FEEDBACK.show_damage(enemy, randi_range(25, 250), Color("ffd36b"))
+		_spawn_hit_effect(enemy)
+		attack_sound.play()
 
 
 func _on_animation_finished() -> void:
 	if anim.animation == "attack":
 		is_attacking = false
 	elif anim.animation == "death":
-		queue_free()
+		get_tree().set_meta("run_gold", gold)
+		get_tree().set_meta("run_gems", gems)
+		get_tree().change_scene_to_file("res://GameOver/GameOver.tscn")
 
 
-func take_damage(amount: int = 1) -> void:
+func take_damage(_amount: int = 1) -> void:
 	if is_dead or hurt_time_left > 0.0 or jump_time_left > 0.0:
 		return
-	health -= amount
+	incoming_hit_count += 1
+	if incoming_hit_count < hits_per_hp:
+		COMBAT_FEEDBACK.show_damage(self, randi_range(20, 180), Color("ff7777"))
+		return
+
+	incoming_hit_count = 0
+	health -= 1
+	health = maxi(health, 0)
+	health_changed.emit(health, max_health)
+	COMBAT_FEEDBACK.show_damage(self, randi_range(20, 180), Color("ff5c5c"))
 	if health <= 0:
 		is_dead = true
 		is_attacking = false
@@ -133,6 +271,34 @@ func take_damage(amount: int = 1) -> void:
 		hurt_time_left = 0.5
 		is_attacking = false
 		anim.play("hurt")
+
+
+func add_gold(amount: int = 1) -> void:
+	if amount <= 0:
+		return
+	gold += amount
+	gold_changed.emit(gold)
+
+
+func add_gem(amount: int = 1) -> void:
+	if amount <= 0:
+		return
+	gems += amount
+	gems_changed.emit(gems)
+
+
+func _collect_tile_loot() -> void:
+	var items := get_parent().get_node_or_null("items") as TileMap
+	if items == null:
+		return
+	var item_cell: Vector2i = items.local_to_map(items.to_local(global_position))
+	var item_source_id := items.get_cell_source_id(0, item_cell)
+	if item_source_id == 0:
+		items.erase_cell(0, item_cell)
+		add_gold(1)
+	elif item_source_id == 1:
+		items.erase_cell(0, item_cell)
+		add_gem(1)
 
 
 func _hit_nearby_enemies() -> void:
@@ -145,11 +311,42 @@ func _hit_nearby_enemies() -> void:
 		if to_enemy.length() > enemy_attack_range:
 			continue
 		if to_enemy.is_zero_approx() or facing_direction.dot(to_enemy.normalized()) >= attack_front_dot:
-			enemy.call("take_damage")
+			enemy.call("take_damage", attack_damage)
+			COMBAT_FEEDBACK.show_damage(enemy, randi_range(25, 250), Color("ffd36b"))
+			_spawn_hit_effect(enemy)
 			attack_sound.play()
 
 
+func _spawn_hit_effect(target: Node2D) -> void:
+	_spawn_hit_effect_at(target.global_position)
+
+
+func _spawn_hit_effect_at(world_position: Vector2) -> void:
+	var effect := SLASH_EFFECT_SCENE.instantiate() as AnimatedSprite2D
+	if effect == null:
+		return
+	effect.set("animation_name", &"hit")
+	effect.scale = Vector2(0.5, 0.5)
+	get_tree().current_scene.add_child(effect)
+	effect.global_position = world_position
+
+
 func _hit_crate() -> void:
+	# Scene crates are separate physics objects, not cells in the props TileMap.
+	for crate in get_tree().get_nodes_in_group("crates"):
+		if not is_instance_valid(crate) or not crate is Node2D:
+			continue
+		var to_crate: Vector2 = crate.global_position - global_position
+		if to_crate.length() > maxf(attack_range, 32.0):
+			continue
+		if not to_crate.is_zero_approx() and facing_direction.dot(to_crate.normalized()) < attack_front_dot:
+			continue
+		if crate.has_method("take_damage"):
+			crate.call("take_damage", 1)
+			_spawn_hit_effect(crate)
+			crate_sound.play()
+			return
+
 	var props := get_parent().get_node_or_null("props") as TileMap
 	var items := get_parent().get_node_or_null("items") as TileMap
 	if props == null or items == null:
@@ -167,6 +364,8 @@ func _hit_crate() -> void:
 			continue
 
 		var hits: int = int(crate_hits.get(crate_cell, 0)) + 1
+		var crate_world_position: Vector2 = props.to_global(props.map_to_local(crate_cell))
+		_spawn_hit_effect_at(crate_world_position)
 		if hits < 2:
 			crate_hits[crate_cell] = hits
 			crate_sound.play()
@@ -174,10 +373,10 @@ func _hit_crate() -> void:
 
 		crate_hits.erase(crate_cell)
 		props.erase_cell(0, crate_cell)
-		var drop_source_id: int = 1 if randf() <= crate_gem_chance else 0
-		var crate_world_position: Vector2 = props.to_global(props.map_to_local(crate_cell))
-		var item_cell: Vector2i = items.local_to_map(items.to_local(crate_world_position))
-		items.set_cell(0, item_cell, drop_source_id)
+		if randf() < 0.85:
+			var drop_source_id: int = 1 if randf() <= crate_gem_chance else 0
+			var item_cell: Vector2i = items.local_to_map(items.to_local(crate_world_position))
+			items.set_cell(0, item_cell, drop_source_id)
 		crate_break_sound.play()
 		return
 

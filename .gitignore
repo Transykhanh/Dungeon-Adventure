@@ -1,6 +1,16 @@
 # Godot editor/import cache and generated project data
 /.godot/
 
+# Godot export settings and local build output
+/export.cfg
+/export_presets.cfg
+/build/
+/exports/
+
+# Unused legacy prototype and empty editor plugin stub
+/GameOverScreen.tscn
+/addons/myplugin/
+
 # Local editor and operating system files
 /.idea/
 /.vscode/
