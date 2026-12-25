@@ -27,6 +27,7 @@ position = Vector2(0, 15)
 shape = SubResource("RectangleShape2D_jpyye")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1766298547]
+collision_mask = 5
 position = Vector2(0, -88)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=950287252]

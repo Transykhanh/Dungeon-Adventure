@@ -1,73 +1,88 @@
 # Dungeon Adventure
 
-Trò chơi hành động khám phá hầm ngục góc nhìn từ trên xuống, phát triển bằng **Godot 4.7**. Người chơi chiến đấu với quái, dùng kỹ năng, mở rương, thu thập Coin/Gem và đối đầu boss.
+Dungeon Adventure là game hành động khám phá hầm ngục góc nhìn từ trên xuống, làm bằng **Godot 4.7**. Người chơi chiến đấu với quái vật, dùng bốn kỹ năng, mở rương, thu thập Coin và Gem, rồi lần lượt đối đầu với Golem và Demon.
 
 ## Yêu cầu
 
-- Godot **4.7 trở lên** (bản Standard).
-- Git để clone/cập nhật mã nguồn.
-- Không cần cài thêm plugin hoặc thư viện ngoài.
+- Máy tính Windows, macOS hoặc Linux.
+- **Godot Engine 4.7 Standard** (không cần bản .NET vì dự án dùng GDScript).
+- Git nếu muốn tải dự án bằng dòng lệnh.
+- Không cần cài plugin hoặc thư viện ngoài. Godot sẽ tự nhập tài nguyên khi mở dự án lần đầu.
 
-## Clone, cập nhật và chạy
+## Cài Godot và mở dự án
 
-Clone repository từ GitHub (thay URL bằng địa chỉ repository của bạn):
+1. Tải Godot 4.7 Standard từ [trang tải Godot](https://godotengine.org/download/), sau đó giải nén/chạy ứng dụng Godot. Godot có thể chạy trực tiếp, không cần trình cài đặt riêng.
+2. Lấy mã nguồn dự án theo một trong hai cách:
+
+   - **Tải ZIP:** tải hoặc giải nén toàn bộ thư mục dự án vào máy. Giữ nguyên cấu trúc các thư mục và tệp.
+   - **Dùng Git:** mở Terminal/PowerShell tại thư mục muốn lưu dự án và chạy:
+
+	 ```bash
+	 git clone <URL-repository>
+	 ```
+
+	 Thay `<URL-repository>` bằng địa chỉ Git thật của dự án, rồi mở thư mục vừa tải.
+
+3. Mở **Godot Project Manager** → chọn **Import** → duyệt đến thư mục dự án → chọn tệp `project.godot` → **Import & Edit**.
+4. Chờ Godot quét và nhập tài nguyên ở lần mở đầu tiên. Không di chuyển riêng lẻ các tệp ảnh, âm thanh, scene hoặc script ra khỏi thư mục của chúng.
+5. Nhấn **F6** để chạy scene hiện đang mở, hoặc **F5** để chạy dự án từ menu chính. Nút **Play** đưa người chơi vào màn 1.
+
+Có thể chạy bằng dòng lệnh nếu đã thêm Godot vào `PATH`:
 
 ```bash
-git clone https://github.com/<username>/<repository>.git
-cd <repository>
+godot --path <duong-dan-den-thu-muc-du-an>
 ```
 
-Mở thư mục vừa clone trong Godot Project Manager bằng **Import**, chọn file `project.godot`, sau đó nhấn **Import & Edit**. Nhấn **F5** để chạy game từ màn hình chính. Trong editor, **F6** chạy scene đang mở.
+## Cách chơi
 
-Có thể cập nhật mã nguồn sau này bằng:
-
-```bash
-git pull
-```
-
-Nếu dùng terminal và đã thêm Godot vào `PATH`, chạy từ thư mục dự án:
-
-```bash
-godot --path .
-```
-
-Godot sẽ tự tạo lại thư mục cache `.godot/` và import asset khi mở dự án lần đầu.
-
-## Điều khiển
+### Điều khiển trên máy tính
 
 | Phím | Chức năng |
 | --- | --- |
-| `WASD` hoặc phím mũi tên | Di chuyển |
-| `Shift` | Chạy nhanh |
-| `Space` | Nhảy |
-| `J` hoặc chuột trái | Đánh thường |
-| `1`–`4` | Dùng kỹ năng |
-| `E` | Mở rương hoặc dùng cổng khi đứng gần |
-| `Esc` | Mở/đóng menu tạm dừng |
+| `W`, `A`, `S`, `D` hoặc phím mũi tên | Di chuyển |
+| `Shift` | Chạy nhanh khi di chuyển |
+| `Space` hoặc `Enter` | Nhảy, giúp né đòn trong lúc nhảy |
+| `J` hoặc chuột trái | Đánh thường bằng kiếm |
+| `1`, `2`, `3`, `4` | Dùng kỹ năng tương ứng |
+| `E` | Mở rương hoặc đi qua cổng khi đứng gần |
+| `Esc` | Tạm dừng/mở lại trò chơi; trong menu tạm dừng có thể trở về menu chính |
 
-## Nội dung hiện có
+Đòn đánh và kỹ năng có hướng: hãy quay mặt về phía mục tiêu và đứng đủ gần. Các kỹ năng có thời gian hồi chiêu; HUD phía dưới hiển thị trạng thái **READY** hoặc số giây còn lại. Thanh HP nằm góc trên trái, Coin/Gem ở góc trên phải và thanh máu boss xuất hiện khi boss ở gần.
 
-- Nhân vật có thanh máu, Coin/Gem, kỹ năng và thời gian hồi chiêu.
-- Quái thường gồm Goblin, Ghost, Skeleton, Slime, Snake và Flying Skull; có AI đuổi theo/tấn công và thanh máu trên đầu.
-- Có thùng tương tác, vụ nổ, rương báu, vật phẩm rơi và bẫy.
-- **Level 1** có Golem; sau khi hạ boss, cổng dịch chuyển xuất hiện.
-- **Level 2** có Demon boss; hạ boss sẽ mở màn hình Victory.
-- Nhạc nền và nhạc riêng khi giao chiến với boss.
+### Bốn kỹ năng
 
-Màn hình chính hiện mở Level 2 khi chọn **Play**. Có thể mở `world.tscn` trong Godot để chạy trực tiếp Level 1.
+| Phím | Kỹ năng | Sát thương | Phạm vi | Hồi chiêu |
+| --- | --- | ---: | ---: | ---: |
+| `1` | Chém thường | 2 | 58 | 1 giây |
+| `2` | Chém xuống | 4 | 82 | 2,5 giây |
+| `3` | Chém xoay (tấn công vùng) | 6 | 108 | 5 giây |
+| `4` | Đường kiếm xuyên khu vực | 8 | 140 | 8 giây |
 
-## Cấu trúc chính
+Kỹ năng `3` đánh trúng nhiều mục tiêu xung quanh người chơi; các kỹ năng còn lại tấn công theo hướng nhân vật đang quay mặt. Khi một kỹ năng đang hồi, HUD sẽ hiển thị thời gian còn lại thay vì **READY**.
 
-- `Player/`: điều khiển, di chuyển và chiến đấu của người chơi.
-- `Enemies/`, `Goblin/`, `Ghost/`, `Skeleton/`, `Slime/`, `quai/`: quái và hành vi.
-- `Golem/`, `DemonBoss/`: boss và tài nguyên riêng.
-- `Items/`: rương, cổng, Coin, Gem, thùng, bẫy và hiệu ứng.
-- `HUD/`: giao diện trong game và hiệu ứng sát thương.
-- `skill/`: hiệu ứng và scene kỹ năng.
-- `world.tscn`, `Level2.tscn`: các màn chơi.
-- `main.tscn`: menu chính.
-- `GameOver/`, `Victory.tscn`: màn hình kết thúc lượt chơi.
+### Mục tiêu và vật phẩm
 
-## Git
+1. Khám phá hầm ngục, né đòn và đánh bại quái. Kẻ địch có thể đuổi theo, tấn công và làm giảm HP.
+2. Đánh rương/thùng bằng kiếm để phá thùng; đứng gần rương và nhấn `E` để mở. Thu thập Coin, Gem và vật phẩm hồi máu bằng cách đi qua chúng.
+3. Tìm và hạ **Golem** ở màn 1. Cổng dịch chuyển xuất hiện sau khi boss bị đánh bại; đến gần và nhấn `E` để sang màn 2.
+4. Vượt qua màn 2 và đánh bại **Demon** để đến màn hình chiến thắng. Nếu HP về 0, màn hình Game Over cho phép chơi lại hoặc về menu.
 
-Các file nguồn, scene, texture, âm thanh và file `.import` của Godot cần được giữ trong repository. Cache editor/import trong `.godot/`, file build/export cục bộ, file tạm và thiết lập IDE/máy cá nhân được bỏ qua trong `.gitignore`.
+### Điều khiển cảm ứng
+
+Các màn chơi có nút cảm ứng cho di chuyển, nhảy, đánh, bốn kỹ năng và tương tác. Nút `E` chỉ hiện khi người chơi ở gần một vật thể có thể tương tác. Có thể xuất Android APK từ preset Android trong **Project → Export**; cần cài Android build template và cấu hình Android SDK/JDK trong Editor Settings trước khi export.
+
+## Nội dung dự án
+
+- `main.tscn`, `main.gd`: menu chính, nút Play/Exit và bật/tắt nhạc nền.
+- `world.tscn`, `world.gd`: màn 1; Golem và cổng mở đường sang màn 2.
+- `Level2.tscn`: màn 2 với Demon boss, quái, cạm bẫy và điều khiển cảm ứng.
+- `Player/`, `Enemies/`, `Goblin/`, `Ghost/`, `Skeleton/`, `Slime/`, `quai/`, `Golem/`, `DemonBoss/`: nhân vật, quái thường và boss.
+- `Items/`, `skill/`, `HUD/`, `MobileControls/`: vật phẩm, kỹ năng/hiệu ứng, giao diện và nút cảm ứng.
+- `GameOver/`, `Victory.tscn`: các màn hình kết thúc lượt chơi.
+- `Godot/`: sprite sheet, metadata animation và tài nguyên hình ảnh/âm thanh của dự án.
+- `addons/virtual_joystick_DX/`: addon điều khiển cảm ứng được lưu trong repository và bật trong `project.godot`.
+- `project.godot`: cấu hình dự án, scene khởi động và thiết lập input.
+
+## Đóng góp và tài nguyên
+
+Giữ các tệp nguồn, scene, hình ảnh, âm thanh và tệp `.import` cùng vị trí tương đối để đường dẫn tài nguyên trong Godot hoạt động. Thư mục `.godot/` là cache được tạo lại tự động. Nếu repository được cập nhật, lấy thay đổi mới bằng `git pull` trong thư mục dự án.
