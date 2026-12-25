@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cwajj4fhy1mvr"]
+
+[ext_resource type="Texture2D" uid="uid://b1ghpdof82kfm" path="res://MobileControls/Button/dash_button.png" id="4_5f0el"]
+[ext_resource type="Texture2D" uid="uid://bt3rf1q8es5f7" path="res://MobileControls/Button/sword_button.png" id="4_6mx7f"]
+[ext_resource type="Texture2D" uid="uid://cdfsow1ifrc54" path="res://MobileControls/Button/e.png" id="5_cxlp1"]
+[ext_resource type="Texture2D" uid="uid://bp0q3sbyptefr" path="res://MobileControls/Button/12.png" id="5_tmgji"]
+[ext_resource type="Texture2D" uid="uid://w2axmkftyesj" path="res://MobileControls/Button/14.png" id="6_6mx7f"]
+[ext_resource type="Texture2D" uid="uid://b4oyaw61eefwi" path="res://MobileControls/Button/13.png" id="7_budcd"]
+[ext_resource type="Texture2D" uid="uid://bhgxhqexc008w" path="res://MobileControls/Button/42.png" id="8_cxlp1"]
+[ext_resource type="Script" uid="uid://dpmu54m4xn4n7" path="res://MobileControls/mobile_controls.gd" id="9_script"]
+[ext_resource type="Script" uid="uid://dyh2nt27g3w4b" path="res://addons/virtual_joystick_DX/vjdx_core_script.gd" id="10_joystick"]
+
+[node name="MobileControls" type="CanvasLayer" unique_id=488080975]
+layer = 20
+script = ExtResource("9_script")
+
+[node name="DPadContainer" type="Control" parent="." unique_id=94671183]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="nhay" type="TouchScreenButton" parent="DPadContainer" unique_id=626303235]
+position = Vector2(1297, 407)
+rotation = -1.5707964
+scale = Vector2(1.2, 1.2)
+texture_normal = ExtResource("4_5f0el")
+action = "ui_accept"
+
+[node name="E" type="TouchScreenButton" parent="DPadContainer" unique_id=1653443420]
+position = Vector2(1119.0001, 101)
+scale = Vector2(0.06, 0.06)
+texture_normal = ExtResource("5_cxlp1")
+action = "interact"
+
+[node name="VirtualJoystick" type="Control" parent="DPadContainer" unique_id=877632972]
+anchors_preset = 0
+offset_left = 66.00001
+offset_top = 388.00003
+offset_right = 208.0
+offset_bottom = 523.0
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(71, 67.499985)
+mouse_filter = 2
+script = ExtResource("10_joystick")
+clampzone_ratio = 1.01
+"Colors - D-Pad" = null
+"Textures - D-Pad" = null
+Cardinals = null
+Diagonals = null
+
+[node name="ActionContainer" type="Control" parent="." unique_id=471920683]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="btnThuong" type="TouchScreenButton" parent="ActionContainer" unique_id=1471339547]
+position = Vector2(1193, 477.00003)
+scale = Vector2(1.3, 1.3)
+texture_normal = ExtResource("4_6mx7f")
+action = "attack"
+
+[node name="btn1" type="TouchScreenButton" parent="ActionContainer" unique_id=1885862761]
+position = Vector2(935, 456)
+scale = Vector2(1, 1.285)
+texture_normal = ExtResource("5_tmgji")
+action = "skill_1"
+
+[node name="btn2" type="TouchScreenButton" parent="ActionContainer" unique_id=601563225]
+position = Vector2(955, 358.00003)
+scale = Vector2(1, 0.919)
+texture_normal = ExtResource("6_6mx7f")
+action = "skill_2"
+
+[node name="btn3" type="TouchScreenButton" parent="ActionContainer" unique_id=18530811]
+position = Vector2(1079.0001, 240)
+scale = Vector2(1.3, 1.3)
+texture_normal = ExtResource("8_cxlp1")
+action = "skill_3"
+
+[node name="btn4" type="TouchScreenButton" parent="ActionContainer" unique_id=517242199]
+position = Vector2(1197, 165)
+scale = Vector2(1.3, 1.339)
+texture_normal = ExtResource("7_budcd")
+action = "skill_4"

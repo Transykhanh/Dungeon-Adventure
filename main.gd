@@ -1,5 +1,10 @@
 extends Control
 
+const MOBILE_CONTROLS_SCENE: PackedScene = preload("res://MobileControls/MobileControls.tscn")
+
+var settings_panel: Control
+var music_setting_button: Button
+
 
 func _ready() -> void:
 	var shade := ColorRect.new()
@@ -50,7 +55,8 @@ func _ready() -> void:
 	settings_button.add_theme_stylebox_override("normal", _button_style(Color("765145")))
 	settings_button.add_theme_stylebox_override("hover", _button_style(Color("94705b")))
 	settings_button.add_theme_stylebox_override("pressed", _button_style(Color("5a3b36")))
-	settings_button.pressed.connect(_on_settings_pressed)
+	settings_button.tooltip_text = "Settings"
+	settings_button.pressed.connect(_show_settings)
 	menu.add_child(settings_button)
 
 
@@ -84,6 +90,82 @@ func _on_settings_pressed() -> void:
 	var music := get_node_or_null("/root/Music") as AudioStreamPlayer
 	if music != null:
 		music.stream_paused = not music.stream_paused
+	_update_music_setting_label()
+
+
+func _show_settings() -> void:
+	if settings_panel != null and is_instance_valid(settings_panel):
+		settings_panel.show()
+		_update_music_setting_label()
+		return
+
+	settings_panel = Control.new()
+	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	settings_panel.z_index = 10
+	add_child(settings_panel)
+	var shade := ColorRect.new()
+	shade.color = Color(0.015, 0.02, 0.03, 0.75)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	settings_panel.add_child(shade)
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(380, 290)
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-190, -145)
+	panel.size = Vector2(380, 290)
+	panel.add_theme_stylebox_override("panel", _button_style(Color("28252f")))
+	settings_panel.add_child(panel)
+	var content := VBoxContainer.new()
+	content.alignment = BoxContainer.ALIGNMENT_CENTER
+	content.add_theme_constant_override("separation", 14)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = "SETTINGS"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color("f3d28d"))
+	content.add_child(title)
+
+	music_setting_button = _make_button("")
+	music_setting_button.custom_minimum_size = Vector2(280, 58)
+	music_setting_button.pressed.connect(_on_settings_pressed)
+	content.add_child(music_setting_button)
+	_update_music_setting_label()
+
+	var layout_button := _make_button("CUSTOM MOBILE LAYOUT")
+	layout_button.custom_minimum_size = Vector2(280, 58)
+	layout_button.pressed.connect(_open_main_menu_layout_editor)
+	content.add_child(layout_button)
+
+	var close_button := _make_button("CLOSE")
+	close_button.custom_minimum_size = Vector2(200, 52)
+	close_button.pressed.connect(settings_panel.hide)
+	content.add_child(close_button)
+
+
+func _update_music_setting_label() -> void:
+	if not is_instance_valid(music_setting_button):
+		return
+	var music := get_node_or_null("/root/Music") as AudioStreamPlayer
+	var music_enabled := music == null or not music.stream_paused
+	music_setting_button.text = "MUSIC: ON" if music_enabled else "MUSIC: OFF"
+
+
+func _open_main_menu_layout_editor() -> void:
+	settings_panel.hide()
+	var mobile_controls := MOBILE_CONTROLS_SCENE.instantiate()
+	add_child(mobile_controls)
+	mobile_controls.connect("layout_edit_finished", _on_main_menu_layout_editor_finished)
+	mobile_controls.call_deferred("begin_layout_edit", false)
+
+
+func _on_main_menu_layout_editor_finished() -> void:
+	var mobile_controls := get_node_or_null("MobileControls")
+	if mobile_controls != null:
+		mobile_controls.queue_free()
+	if is_instance_valid(settings_panel):
+		settings_panel.show()
 
 
 func _on_btn_quit_pressed() -> void:
@@ -91,4 +173,4 @@ func _on_btn_quit_pressed() -> void:
 
 
 func _on_btn_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://Level2.tscn")
+	get_tree().change_scene_to_file("res://world.tscn")

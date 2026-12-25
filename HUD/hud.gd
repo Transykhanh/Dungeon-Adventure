@@ -205,10 +205,10 @@ func _build_pause_menu() -> void:
 	pause_layer.add_child(shade)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(340, 230)
+	panel.custom_minimum_size = Vector2(360, 300)
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-170, -115)
-	panel.size = Vector2(340, 230)
+	panel.position = Vector2(-180, -150)
+	panel.size = Vector2(360, 300)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	pause_layer.add_child(panel)
 
@@ -229,6 +229,9 @@ func _build_pause_menu() -> void:
 	var resume_button := _menu_action("RESUME")
 	resume_button.pressed.connect(_resume_game)
 	content.add_child(resume_button)
+	var layout_button := _menu_action("CUSTOM MOBILE LAYOUT")
+	layout_button.pressed.connect(_open_mobile_layout_editor)
+	content.add_child(layout_button)
 
 	var main_button := _menu_action("MAIN MENU")
 	main_button.pressed.connect(_return_to_main_menu)
@@ -272,6 +275,13 @@ func _toggle_pause() -> void:
 func _resume_game() -> void:
 	get_tree().paused = false
 	pause_layer.hide()
+
+
+func _open_mobile_layout_editor() -> void:
+	var controls := get_tree().get_first_node_in_group("mobile_controls")
+	if controls != null and controls.has_method("begin_layout_edit"):
+		pause_layer.hide()
+		controls.call("begin_layout_edit")
 
 
 func _return_to_main_menu() -> void:

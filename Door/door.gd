@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal room_activated
@@ -9,19 +8,32 @@ signal room_activated
 @onready var area: Area2D = $Area2D
 
 var is_locked := false
+var has_activated_room := false
 
 
 func _ready() -> void:
 	open_door()
 	area.body_entered.connect(_on_body_entered)
-	call_deferred("_watch_room_enemies")
+	area.body_exited.connect(_on_body_exited)
+
+
+func _process(_delta: float) -> void:
+	if has_activated_room and is_locked:
+		_check_room_clear()
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and not is_locked:
+	if not body.is_in_group("player") or has_activated_room:
+		return
+	has_activated_room = true
+	is_locked = true
+	room_activated.emit()
+	_check_room_clear()
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player") and is_locked:
 		close_door()
-		room_activated.emit()
-		call_deferred("_check_enemies_after_removal")
 
 
 func close_door() -> void:
@@ -29,7 +41,6 @@ func close_door() -> void:
 	open_sprite.hide()
 	closed_sprite.show()
 	blocker.set_deferred("disabled", false)
-	print("Cửa đã đóng")
 
 
 func open_door() -> void:
@@ -37,19 +48,17 @@ func open_door() -> void:
 	open_sprite.show()
 	closed_sprite.hide()
 	blocker.set_deferred("disabled", true)
-	print("Cửa đã mở")
 
 
-func _watch_room_enemies() -> void:
+func _check_room_clear() -> void:
 	for enemy in get_tree().get_nodes_in_group("room_enemies"):
-		if not enemy.tree_exiting.is_connected(_check_enemies):
-			enemy.tree_exiting.connect(_check_enemies)
-
-
-func _check_enemies() -> void:
-	call_deferred("_check_enemies_after_removal")
-
-
-func _check_enemies_after_removal() -> void:
-	if is_locked and get_tree().get_nodes_in_group("room_enemies").is_empty():
-		open_door()
+		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
+			continue
+		var dead_state: Variant = enemy.get("dead")
+		if dead_state == true:
+			continue
+		var health_state: Variant = enemy.get("health")
+		if health_state != null and int(health_state) <= 0:
+			continue
+		return
+	open_door()

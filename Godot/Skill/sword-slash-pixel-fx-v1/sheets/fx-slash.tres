@@ -1,6 +1,36 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://k1xngpqvokb6"]
 
-[ext_resource type="Texture2D" path="fx-slash.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://dqlss2fvr0j1p" path="res://Godot/Skill/sword-slash-pixel-fx-v1/sheets/fx-slash.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 192, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(240, 192, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 192, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 192, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(480, 192, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(560, 192, 80, 64)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_slash_0"]
 atlas = ExtResource("1_sheet")
@@ -132,38 +162,31 @@ atlas = ExtResource("1_sheet")
 region = Rect2(80, 192, 80, 64)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_0"]
-atlas = ExtResource("1_sheet")
-region = Rect2(160, 192, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(240, 192, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_2"]
-atlas = ExtResource("1_sheet")
-region = Rect2(320, 192, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_3"]
-atlas = ExtResource("1_sheet")
-region = Rect2(400, 192, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_4"]
-atlas = ExtResource("1_sheet")
-region = Rect2(480, 192, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hit_5"]
-atlas = ExtResource("1_sheet")
-region = Rect2(560, 192, 80, 64)
-filter_clip = true
-
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_1")
+}, {
+"duration": 1.075,
+"texture": SubResource("AtlasTexture_hit_2")
+}, {
+"duration": 1.275,
+"texture": SubResource("AtlasTexture_hit_3")
+}, {
+"duration": 1.65,
+"texture": SubResource("AtlasTexture_hit_4")
+}, {
+"duration": 2.25,
+"texture": SubResource("AtlasTexture_hit_5")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 25.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_slash_0")
@@ -189,7 +212,7 @@ animations = [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_slash_7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"slash",
 "speed": 25.0
 }, {
@@ -218,7 +241,7 @@ animations = [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_slash_down_7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"slash-down",
 "speed": 25.0
 }, {
@@ -253,30 +276,7 @@ animations = [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_slash_spin_9")
 }],
-"loop": false,
+"loop": 0,
 "name": &"slash-spin",
-"speed": 25.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hit_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hit_1")
-}, {
-"duration": 1.075,
-"texture": SubResource("AtlasTexture_hit_2")
-}, {
-"duration": 1.275,
-"texture": SubResource("AtlasTexture_hit_3")
-}, {
-"duration": 1.65,
-"texture": SubResource("AtlasTexture_hit_4")
-}, {
-"duration": 2.25,
-"texture": SubResource("AtlasTexture_hit_5")
-}],
-"loop": false,
-"name": &"hit",
 "speed": 25.0
 }]

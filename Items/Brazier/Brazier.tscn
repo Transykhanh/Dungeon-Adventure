@@ -363,42 +363,6 @@ region = Rect2(0, 1184, 112, 148)
 atlas = ExtResource("1_4u45j")
 region = Rect2(112, 1184, 112, 148)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vcjxh"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(224, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xwm3e"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(336, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yolmp"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(448, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vfxac"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(560, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jxthr"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(672, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6vjch"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(784, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_36vub"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(896, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_et4v3"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(1008, 1184, 112, 148)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dcbgm"]
-atlas = ExtResource("1_4u45j")
-region = Rect2(1120, 1184, 112, 148)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_e3v57"]
 animations = [{
 "frames": [{
@@ -671,37 +635,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h0pab")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vcjxh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xwm3e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yolmp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vfxac")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jxthr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6vjch")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_36vub")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_et4v3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dcbgm")
 }],
 "loop": 1,
 "name": &"fire ",
-"speed": 5.0
+"speed": 30.0
 }]
 
 [node name="Brazier" type="AnimatedSprite2D" unique_id=1392553870]

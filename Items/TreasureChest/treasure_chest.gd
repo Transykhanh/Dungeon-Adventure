@@ -17,17 +17,19 @@ var player_nearby := false
 
 
 func _ready() -> void:
+	add_to_group("interactables")
 	interaction_area.body_entered.connect(_on_player_enter)
 	interaction_area.body_exited.connect(_on_player_exit)
 	sprite.texture = chest_closed
 
 
-func _input(event: InputEvent) -> void:
-	if not player_nearby or is_opened:
-		return
-	if event is InputEventKey and event.pressed and not event.is_echo() and event.physical_keycode == KEY_E:
+func can_interact() -> bool:
+	return player_nearby and not is_opened
+
+
+func interact() -> void:
+	if can_interact():
 		open_chest()
-		get_viewport().set_input_as_handled()
 
 
 func _on_player_enter(body: Node2D) -> void:

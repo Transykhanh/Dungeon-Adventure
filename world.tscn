@@ -70,6 +70,7 @@
 [ext_resource type="PackedScene" uid="uid://cmmyry2yck7eh" path="res://Door/door.tscn" id="70_door"]
 [ext_resource type="PackedScene" uid="uid://d2qviu0arm8gn" path="res://Items/Crate/Crate.tscn" id="70_ir1d4"]
 [ext_resource type="PackedScene" uid="uid://757jwxli7vpl" path="res://skill/SlashEffect.tscn" id="72_tj74d"]
+[ext_resource type="PackedScene" uid="uid://cwajj4fhy1mvr" path="res://MobileControls/MobileControls.tscn" id="72_yy5nj"]
 [ext_resource type="PackedScene" uid="uid://cuws32d63ojpc" path="res://Items/Brazier/Brazier.tscn" id="73_yy5nj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rakx2"]
@@ -781,3 +782,5 @@ position = Vector2(1263, 503)
 
 [node name="Slime2" parent="." unique_id=1401373297 instance=ExtResource("35_6ah6f")]
 position = Vector2(1033, 517)
+
+[node name="MobileControls" parent="." unique_id=488080975 instance=ExtResource("72_yy5nj")]

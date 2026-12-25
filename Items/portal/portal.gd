@@ -8,6 +8,7 @@ var interaction_prompt: Label
 
 
 func _ready() -> void:
+	add_to_group("interactables")
 	play("portal")
 	interaction_prompt = Label.new()
 	interaction_prompt.text = "Press E to enter Level 2"
@@ -28,11 +29,12 @@ func _process(_delta: float) -> void:
 	interaction_prompt.visible = is_nearby
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func can_interact() -> bool:
 	if not is_instance_valid(player):
-		return
-	if global_position.distance_to(player.global_position) > interaction_range:
-		return
-	if event is InputEventKey and event.pressed and not event.is_echo() and event.physical_keycode == KEY_E:
-		get_viewport().set_input_as_handled()
-		get_tree().change_scene_to_file(NEXT_LEVEL_SCENE)
+		player = get_tree().get_first_node_in_group("player") as Node2D
+	return is_instance_valid(player) and global_position.distance_to(player.global_position) <= interaction_range
+
+
+func interact() -> void:
+	if can_interact():
+		get_tree().call_deferred("change_scene_to_file", NEXT_LEVEL_SCENE)

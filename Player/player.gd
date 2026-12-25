@@ -68,6 +68,15 @@ func _ready() -> void:
 		var attack_mouse := InputEventMouseButton.new()
 		attack_mouse.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", attack_mouse)
+	if not InputMap.has_action("interact"):
+		InputMap.add_action("interact")
+		var interact_key := InputEventKey.new()
+		interact_key.physical_keycode = KEY_E
+		InputMap.action_add_event("interact", interact_key)
+	for skill_id in range(1, 5):
+		var mobile_skill_action := "skill_%d" % skill_id
+		if not InputMap.has_action(mobile_skill_action):
+			InputMap.add_action(mobile_skill_action)
 
 	anim.animation_finished.connect(_on_animation_finished)
 	visual_base_y = character_visual.position.y
@@ -98,16 +107,35 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if Input.is_action_just_pressed("interact"):
+		if _interact_with_nearest_target():
+			return
 	for skill_id in skill_cooldowns:
 		skill_cooldowns[skill_id] = maxf(0.0, skill_cooldowns[skill_id] - delta)
 	hurt_time_left = maxf(0.0, hurt_time_left - delta)
 	footstep_timer = maxf(0.0, footstep_timer - delta)
 
+	for skill_id in range(1, 5):
+		if Input.is_action_just_pressed("skill_%d" % skill_id):
+			_use_skill(skill_id)
+			break
+
 	var horizontal := float(Input.is_action_pressed("ui_right") or Input.is_physical_key_pressed(KEY_D))
 	horizontal -= float(Input.is_action_pressed("ui_left") or Input.is_physical_key_pressed(KEY_A))
 	var vertical := float(Input.is_action_pressed("ui_down") or Input.is_physical_key_pressed(KEY_S))
 	vertical -= float(Input.is_action_pressed("ui_up") or Input.is_physical_key_pressed(KEY_W))
-	var direction := Vector2(horizontal, vertical).normalized()
+	var direction := Vector2(horizontal, vertical)
+	# Read the joystick vector directly as well as its InputMap actions. This keeps
+	# mobile facing in sync even when synthesized ui_* actions are not polled in
+	# the same physics frame as the touch input.
+	var mobile_joysticks := get_tree().get_nodes_in_group("mobile_movement_joystick")
+	if not mobile_joysticks.is_empty():
+		var joystick := mobile_joysticks[0] as Node
+		if is_instance_valid(joystick) and joystick.has_method("get_value"):
+			var joystick_direction: Vector2 = joystick.call("get_value")
+			if not joystick_direction.is_zero_approx():
+				direction = joystick_direction
+	direction = direction.normalized()
 	var moving := not direction.is_zero_approx()
 	var running := moving and Input.is_key_pressed(KEY_SHIFT)
 	var target_speed := run_speed if running else walk_speed
@@ -157,6 +185,26 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_collect_tile_loot()
+
+
+func _interact_with_nearest_target() -> bool:
+	var closest_target: Node2D
+	var closest_distance := INF
+	for target in get_tree().get_nodes_in_group("interactables"):
+		if not is_instance_valid(target) or not target is Node2D:
+			continue
+		if not target.has_method("can_interact") or not target.call("can_interact"):
+			continue
+		if not target.has_method("interact"):
+			continue
+		var distance := global_position.distance_squared_to(target.global_position)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_target = target
+	if is_instance_valid(closest_target):
+		closest_target.call("interact")
+		return true
+	return false
 
 
 func _use_skill(skill_id: int) -> bool:
@@ -210,7 +258,7 @@ func _spawn_skill_effect(skill_id: int, animation_name: StringName) -> void:
 
 
 func _get_skill_facing_direction() -> Vector2:
-	return Vector2.LEFT if anim.flip_h else Vector2.RIGHT
+	return facing_direction
 
 
 func _orient_skill_effect(effect: AnimatedSprite2D, base_direction: Vector2, target_direction: Vector2) -> void:
@@ -405,8 +453,6 @@ func _hit_crate() -> void:
 
 
 func _update_facing(direction: Vector2) -> void:
-	# The supplied sheet has no separate up/down views. Keep it upright and
-	# track a cardinal attack direction even though the art has no vertical views.
 	character_visual.rotation = 0.0
 	if absf(direction.x) > absf(direction.y):
 		facing_direction = Vector2.RIGHT if direction.x > 0.0 else Vector2.LEFT

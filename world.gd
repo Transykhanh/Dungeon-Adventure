@@ -2,8 +2,8 @@ extends Node2D
 
 const STONE_WALL_SOURCE_ID := 6
 const CRATE_SOURCE_ID := 4
-const ROOM_RECT := Rect2(944.0, 64.0, 400.0, 560.0)
-const BOSS_ROOM_RECT := Rect2(944.0, 384.0, 400.0, 240.0)
+const ROOM_RECT := Rect2(944.0, 320.0, 400.0, 304.0)
+const BOSS_ROOM_RECT := Rect2(944.0, 320.0, 400.0, 304.0)
 const HUD_SCRIPT := preload("res://HUD/hud.gd")
 const BOSS_PORTAL_SCENE: PackedScene = preload("res://Items/portal/portal.tscn")
 
